@@ -29,3 +29,7 @@ See [docs/arcade-metadata.md](docs/arcade-metadata.md) for the game-owned manife
 ## Billiard hit
 
 In Billiard hit mode, only shells that have rebounded from a wall or barricade can score. Direct hits consume the shell without scoring or granting protection; self-hits remain harmless. Shells allow up to four rebounds during their existing 2.5-second lifetime. Changing shell rules starts a fresh match and clears held controls. This follows the original [Atari Tank-Pong billiard rule](https://atari.com/pages/combat); the rebound budget and physics remain prototype choices. The computer retains its basic aiming strategy and is not a specialized bank-shot opponent. Run `node --test tests/*.test.cjs` for simulation regressions.
+
+## TypeScript source
+
+Run `npm ci`, `npm run typecheck`, `npm run build`, and `npm test` to change or verify the game. Commit the generated `game.js` with `game.ts`; the static Pages entry uses that JavaScript directly.
