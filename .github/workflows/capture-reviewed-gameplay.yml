@@ -23,6 +23,12 @@ jobs:
       - run: npm run build
       - run: git diff --exit-code -- game.js
       - run: npm test
+      - name: Install locked coverage tooling
+        if: github.event_name == 'pull_request'
+        run: npm ci --prefix tools/coverage --ignore-scripts --no-audit --no-fund
+      - name: Report authored gameplay coverage
+        if: github.event_name == 'pull_request'
+        run: node tools/coverage/run.cjs /tmp/armored-field-coverage.json
       - if: github.event_name != 'pull_request'
         run: npm install --no-save --ignore-scripts --package-lock=false playwright@1.63.0
       - if: github.event_name != 'pull_request'
