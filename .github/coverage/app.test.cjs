@@ -61,3 +61,21 @@ test('a tank boxed in by arena walls can back away and turn before moving again'
  release('KeyS');press('KeyA');frame(220);assert.ok(run('tanks[0].a<0'));
  release('KeyA');press('KeyD');frame(260);assert.equal(run('tanks[0].a'),0);
 });
+
+test('a drawn round restarts, and keyboard input stays with focused buttons',()=>{
+ const {el,win,frame,run}=game();
+ el('#start').click();frame(100);
+ win.emit('keydown',{code:'KeyW',target:el('#pause')});
+ win.emit('keydown',{code:'KeyZ',target:{}});
+ win.emit('keyup',{code:'KeyZ'});
+ frame(140);
+ assert.equal(run('tanks[0].x'),100);
+ run('seconds=.02;tanks[0].score=2;tanks[1].score=2');
+ frame(180);
+ assert.equal(el('#message').textContent,'A draw!');
+ assert.match(el('#submessage').textContent,/2 – 2/);
+ assert.equal(el('#overlay').hidden,false);
+ el('#start').click();
+ assert.equal(el('#score1').textContent,'0');
+ assert.equal(el('#score2').textContent,'0');
+});
