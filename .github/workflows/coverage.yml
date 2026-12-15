@@ -1,0 +1,22 @@
+name: Crossfire Field coverage
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: "24"
+      - run: npm ci --prefix tools/coverage --ignore-scripts
+      - name: Report authored game coverage
+        run: node tools/coverage/run.mjs
